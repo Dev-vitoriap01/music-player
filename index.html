@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Player</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="player">
+
+    <div class="topbar">
+      <p>The Weeknd</p>
+    </div>
+
+    <div class="album">
+      <img src="https://i.scdn.co/image/ab67616d0000b273c027ad28821777b00dcaa888">
+    </div>
+
+    <div class="music-info">
+      <h2>After Hours</h2>
+      <p>The Weeknd</p>
+    </div>
+
+    <!-- LETRA DA MÚSICA — vem logo aqui depois do music-info -->
+    <div class="lyrics">
+      <p class="line">'Cause this house is not a home</p>
+      <p class="line">Without my baby</p>
+      <p class="line active">Where are you now when I need you most?</p>
+      <p class="line">I gave it all just to hold you close</p>
+      <p class="line">Sorry that I broke your heart, your heart</p>
+      <p class="line">And I said, baby</p>
+      <p class="line">I'll treat you better than I did before</p>
+      <p class="line">I'll hold you down and not let you go</p>
+      <p class="line">This time, I won't break your heart, your heart, no</p>
+    </div>
+
+    <div class="controls">
+      <button class="btn-secundario"><i class="fa-solid fa-shuffle"></i></button>
+      <button class="btn-secundario"><i class="fa-solid fa-backward-step"></i></button>
+      <button class="btn-play"><i class="fa-solid fa-pause"></i></button>
+      <button class="btn-secundario"><i class="fa-solid fa-forward-step"></i></button>
+      <button class="btn-secundario" id="btn-repeat"><i class="fa-solid fa-repeat"></i></button>
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-bar">
+        <div class="progress"></div>
+      </div>
+      <div class="time">
+        <span>1:24</span>
+        <span>3:45</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const lines = document.querySelectorAll('.line');
+    let current = 2;
+
+    setInterval(() => {
+      lines[current].classList.remove('active');
+      current = (current + 1) % lines.length;
+      lines[current].classList.add('active');
+    }, 2000);
+  </script>
+
+</body>
+</html>
